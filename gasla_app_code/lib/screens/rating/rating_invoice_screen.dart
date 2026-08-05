@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_colors.dart';
+import '../main_shell.dart';
 
 class RatingInvoiceScreen extends StatefulWidget {
   const RatingInvoiceScreen({super.key});
@@ -10,6 +11,37 @@ class RatingInvoiceScreen extends StatefulWidget {
 
 class _RatingInvoiceScreenState extends State<RatingInvoiceScreen> {
   int rating = 5;
+
+  void _submitRating() {
+    // TODO: هون بترسل التقييم + التعليق + الصورة لـ API الحقيقي لما يصير عندك Backend
+
+    // 1) نعرض رسالة تأكيد للمستخدم إنه التقييم انبعت
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Row(
+          children: [
+            Icon(Icons.check_circle, color: Colors.white),
+            SizedBox(width: 10),
+            Text('تم إرسال التقييم بنجاح'),
+          ],
+        ),
+        backgroundColor: AppColors.success,
+        behavior: SnackBarBehavior.floating,
+        duration: Duration(seconds: 2),
+      ),
+    );
+
+    // 2) بعد لحظة بسيطة (عشان يشوف المستخدم رسالة التأكيد) نرجعه صراحة لـ MainShell
+    //    (بدل الاعتماد على route.isFirst يلي ممكن تختلف حسب طريقة التنقل)
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (context.mounted) {
+        Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (_) => const MainShell()),
+          (route) => false,
+        );
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +92,7 @@ class _RatingInvoiceScreenState extends State<RatingInvoiceScreen> {
                 width: double.infinity,
                 height: 48,
                 child: ElevatedButton(
-                  onPressed: () => Navigator.popUntil(context, (route) => route.isFirst),
+                  onPressed: _submitRating,
                   style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary),
                   child: const Text('إرسال التقييم', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
                 ),
