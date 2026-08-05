@@ -3,6 +3,9 @@ import '../theme/app_colors.dart';
 import 'settings_screen.dart';
 import 'wallet_screen.dart';
 import 'help_screen.dart';
+import 'my_car_screen.dart';
+import 'invoices_screen.dart';
+import '../screens/logout_screen.dart';
 
 class AccountScreen extends StatelessWidget {
   const AccountScreen({super.key});
@@ -68,16 +71,23 @@ class AccountScreen extends StatelessWidget {
           const SizedBox(height: 24),
           _menuTile(Icons.visibility_outlined, 'الرؤية', () {}),
           _menuTile(Icons.account_balance_wallet_outlined, 'محفظة', () {
-            Navigator.of(context).push(MaterialPageRoute(builder: (_) => const WalletScreen()));
+            Navigator.of(context).push(MaterialPageRoute(builder: (context) => const WalletScreen()));
           }),
-          _menuTile(Icons.directions_car_outlined, 'سياراتي', () {}),
+          _menuTile(Icons.directions_car_outlined, 'سياراتي', () {
+            Navigator.of(context).push(MaterialPageRoute(builder: (context) => const MyCarsScreen()));
+          }),
           _menuTile(Icons.local_offer_outlined, 'أكواد الخصم', () {}),
-          _menuTile(Icons.receipt_long_outlined, 'الفواتير', () {}),
+          _menuTile(Icons.receipt_long_outlined, 'الفواتير', () {
+            Navigator.of(context).push(MaterialPageRoute(builder:(context) => const InvoicesScreen()));
+          }), 
           _menuTile(Icons.settings_outlined, 'الإعدادات', () {
-            Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
+            Navigator.of(context).push(MaterialPageRoute(builder: (context) => const SettingsScreen()));
           }),
           _menuTile(Icons.help_outline, 'مساعدة', () {
-            Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HelpScreen()));
+            Navigator.of(context).push(MaterialPageRoute(builder: (context) => const HelpScreen()));
+          }),
+          _menuTile(Icons.logout_outlined, 'تسجيل الخروج', () {
+            Navigator.of(context).push(MaterialPageRoute(builder: (context) => const LogoutScreen()));
           }),
         ],
       ),
