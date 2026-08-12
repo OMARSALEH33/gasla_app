@@ -6,6 +6,8 @@ import 'help_screen.dart';
 import 'my_car_screen.dart';
 import 'invoices_screen.dart';
 import '../screens/logout_screen.dart';
+import '../services/user_store.dart';
+import 'edit_profile_screen.dart';
 
 class AccountScreen extends StatelessWidget {
   const AccountScreen({super.key});
