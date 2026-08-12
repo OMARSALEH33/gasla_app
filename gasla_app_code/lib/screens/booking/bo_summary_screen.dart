@@ -1,11 +1,42 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_colors.dart';
 import '../tracking/order_status_screen.dart';
+import '../../services/boking_store.dart'; // <--- استيراد مخزن الحجز
+
 class BookingSummaryScreen extends StatelessWidget {
   const BookingSummaryScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final booking = BookingStore.instance;
+
+    // 1. تجميع اسم الخدمة والخدمات الإضافية (مثال: غسيل خارجي + معطر)
+    String serviceDisplay = booking.serviceType.isNotEmpty ? booking.serviceType : 'غسيل خارجي';
+    if (booking.extraServices.isNotEmpty) {
+      serviceDisplay += ' + ${booking.extraServices.join(' + ')}';
+    }
+
+    // 2. تجميع التاريخ والوقت
+    String dateTimeDisplay = (booking.selectedDate.isNotEmpty || booking.selectedTime.isNotEmpty)
+        ? '${booking.selectedDate} - ${booking.selectedTime}'
+        : 'لم يتم تحديد موعد';
+
+    // 3. قراءة بيانات السيارة
+    String carDisplay = booking.selectedCar != null
+        ? '${booking.selectedCar!.title} (${booking.selectedCar!.plateNumber})'
+        : 'غير محدد';
+
+    // 4. قراءة بيانات الموقع
+    String locationDisplay = booking.selectedAddress != null
+        ? (booking.selectedAddress!.fullAddress.isNotEmpty
+            ? booking.selectedAddress!.fullAddress
+            : booking.selectedAddress!.label)
+        : 'غير محدد';
+
+    // 5. طريقة الدفع والسعر الإجمالي
+    String paymentDisplay = booking.paymentMethod.isNotEmpty ? booking.paymentMethod : 'Visa';
+    String totalDisplay = '${booking.totalPrice.toStringAsFixed(2)} د.أ';
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -31,15 +62,15 @@ class BookingSummaryScreen extends StatelessWidget {
                 color: AppColors.surfaceGrey,
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: const Column(
+              child: Column(
                 children: [
-                  _SummaryRow(label: 'نوع الخدمة', value: 'غسيل خارجي + معطر'),
-                  _SummaryRow(label: 'الموعد', value: 'الإثنين 3 آب - 10:00 ص'),
-                  _SummaryRow(label: 'السيارة', value: 'مازدا CX-9 (12-34567)'),
-                  _SummaryRow(label: 'الموقع', value: 'شارع الجاردنز، دوار الواحة'),
-                  _SummaryRow(label: 'طريقة الدفع', value: 'Visa'),
-                  Divider(),
-                  _SummaryRow(label: 'الإجمالي', value: '12.50 د.أ', isTotal: true),
+                  _SummaryRow(label: 'نوع الخدمة', value: serviceDisplay),
+                  _SummaryRow(label: 'الموعد', value: dateTimeDisplay),
+                  _SummaryRow(label: 'السيارة', value: carDisplay),
+                  _SummaryRow(label: 'الموقع', value: locationDisplay),
+                  _SummaryRow(label: 'طريقة الدفع', value: paymentDisplay),
+                  const Divider(),
+                  _SummaryRow(label: 'الإجمالي', value: totalDisplay, isTotal: true),
                 ],
               ),
             ),
@@ -100,14 +131,18 @@ class _SummaryRow extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            value,
-            style: TextStyle(
-              fontWeight: isTotal ? FontWeight.bold : FontWeight.normal,
-              fontSize: isTotal ? 16 : 14,
-              color: isTotal ? AppColors.primary : AppColors.textPrimary,
+          Expanded(
+            child: Text(
+              value,
+              textAlign: TextAlign.left,
+              style: TextStyle(
+                fontWeight: isTotal ? FontWeight.bold : FontWeight.normal,
+                fontSize: isTotal ? 16 : 14,
+                color: isTotal ? AppColors.primary : AppColors.textPrimary,
+              ),
             ),
           ),
+          const SizedBox(width: 12),
           Text(
             label,
             style: const TextStyle(
