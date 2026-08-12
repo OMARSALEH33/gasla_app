@@ -4,14 +4,6 @@ import '../theme/app_colors.dart';
 class HelpScreen extends StatelessWidget {
   const HelpScreen({super.key});
 
-  static const List<String> _faqs = [
-    'كيف أحجز غسيل سيارة؟',
-    'كيف أشحن رصيد المحفظة؟',
-    'هل يمكنني إلغاء الحجز؟',
-    'كيف أضيف سيارة جديدة؟',
-    'ما هي طرق الدفع المتاحة؟',
-  ];
-
   @override
   Widget build(BuildContext context) {
     // قائمة الأسئلة والأجوبة
@@ -39,68 +31,151 @@ class HelpScreen extends StatelessWidget {
     ];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('مساعدة')),
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        centerTitle: true,
+        title: const Text(
+          'مساعدة',
+          style: TextStyle(
+            color: AppColors.textPrimary,
+            fontWeight: FontWeight.bold,
+            fontSize: 22,
+          ),
+        ),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: AppColors.textPrimary),
+          onPressed: () => Navigator.pop(context),
+        ),
+      ),
       body: ListView(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
         children: [
+          // أزرار التواصل (واتساب والبريد)
           Row(
             children: [
               Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: () {},
-                  icon: const Icon(Icons.chat_bubble_outline, color: Colors.green, size: 18),
-                  label: const Text('واتساب'),
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(50),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                  ),
+                child: _buildContactButton(
+                  icon: Icons.chat_bubble_outline,
+                  label: 'واتساب',
+                  onTap: () {
+                    // كود فتح الواتساب
+                  },
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: () {},
-                  icon: const Icon(Icons.mail_outline, size: 18),
-                  label: const Text('البريد'),
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(50),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                  ),
+                child: _buildContactButton(
+                  icon: Icons.mail_outline,
+                  label: 'البريد',
+                  onTap: () {
+                    // كود إرسال إيميل
+                  },
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 22),
-          const Text('الأسئلة الشائعة', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 8),
-          ..._faqs.map((q) => _faqTile(q)),
+          const SizedBox(height: 28),
+
+          // عنوان الأسئلة الشائعة
+          const Align(
+            alignment: Alignment.centerRight,
+            child: Text(
+              'الأسئلة الشائعة',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textPrimary,
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+
+          // قائمة الأسئلة القابلة للتوسع
+          ...faqList.map((faq) => Padding(
+                padding: const EdgeInsets.only(bottom: 12.0),
+                child: _buildFaqTile(
+                  context,
+                  question: faq['question']!,
+                  answer: faq['answer']!,
+                ),
+              )),
         ],
       ),
     );
   }
 
-  Widget _faqTile(String question) {
+  // ودجت السؤال القابل للتوسع عند الضغط عليه
+  Widget _buildFaqTile(BuildContext context, {required String question, required String answer}) {
     return Theme(
-      data: ThemeData(dividerColor: Colors.transparent),
+      data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
       child: Container(
-        margin: const EdgeInsets.only(bottom: 10),
         decoration: BoxDecoration(
           color: AppColors.surfaceGrey,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(16),
         ),
         child: ExpansionTile(
-          title: Text(question, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
-          iconColor: AppColors.primary,
+          tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          childrenPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
+          iconColor: AppColors.textSecondary,
           collapsedIconColor: AppColors.textSecondary,
-          childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
-          children: const [
+          title: Text(
+            question,
+            textAlign: TextAlign.right,
+            style: const TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+              color: AppColors.textPrimary,
+            ),
+          ),
+          children: [
             Align(
               alignment: Alignment.centerRight,
               child: Text(
-                'راح تلاقي هون تفاصيل الإجابة كاملة.',
-                style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                answer,
+                textAlign: TextAlign.right,
+                style: const TextStyle(
+                  fontSize: 14,
+                  color: AppColors.textSecondary,
+                  height: 1.5,
+                ),
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ودجت أزرار التواصل العلويّة
+  Widget _buildContactButton({
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        decoration: BoxDecoration(
+          border: Border.all(color: AppColors.border),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              label,
+              style: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+                color: AppColors.primary,
+              ),
+            ),
+            const SizedBox(width: 8),
+            Icon(icon, color: AppColors.primary, size: 20),
           ],
         ),
       ),

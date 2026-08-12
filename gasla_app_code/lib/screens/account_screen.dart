@@ -15,83 +15,94 @@ class AccountScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-        children: [
-          Row(
-            children: [
-              TextButton(
-                onPressed: () {},
-                child: const Text(
-                  'تعديل',
-                  style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600),
-                ),
-              ),
-              const Spacer(),
-              const Text(
-                'حسابي',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.textPrimary),
-              ),
-            ],
-          ),
-          const SizedBox(height: 20),
+      child: ListenableBuilder(
+        listenable: UserStore.instance,
+        builder: (context, _) {
+          final user = UserStore.instance;
 
-          // بطاقة الملف الشخصي
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          return ListView(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
             children: [
-              Column(
+              Row(
                 children: [
-                  const CircleAvatar(
-                    radius: 32,
-                    backgroundColor: AppColors.primaryLight,
-                    child: Icon(Icons.person, size: 34, color: AppColors.primary),
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Rida',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                  ),
-                  const SizedBox(height: 4),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: List.generate(
-                      5,
-                      (i) => const Icon(Icons.star, size: 14, color: AppColors.star),
+                  TextButton(
+                    onPressed: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (context) => const EditProfileScreen()),
+                      );
+                    },
+                    child: const Text(
+                      'تعديل',
+                      style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600),
                     ),
+                  ),
+                  const Spacer(),
+                  const Text(
+                    'حسابي',
+                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.textPrimary),
                   ),
                 ],
               ),
+              const SizedBox(height: 20),
+
+              // بطاقة الملف الشخصي
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Column(
+                    children: [
+                      const CircleAvatar(
+                        radius: 32,
+                        backgroundColor: AppColors.primaryLight,
+                        child: Icon(Icons.person, size: 34, color: AppColors.primary),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        user.name, // الاسم الديناميكي
+                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 4),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: List.generate(
+                          5,
+                          (i) => const Icon(Icons.star, size: 14, color: AppColors.star),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              const SizedBox(height: 24),
+
+              _infoTile(Icons.mail_outline, user.email),
+              const SizedBox(height: 10),
+              _infoTile(Icons.phone_outlined, user.phone, ltr: true), // الرقم الديناميكي
+
+              const SizedBox(height: 24),
+              // تم حذف زر "الرؤية"
+              _menuTile(Icons.account_balance_wallet_outlined, 'محفظة', () {
+                Navigator.of(context).push(MaterialPageRoute(builder: (context) => const WalletScreen()));
+              }),
+              _menuTile(Icons.directions_car_outlined, 'سياراتي', () {
+                Navigator.of(context).push(MaterialPageRoute(builder: (context) => const MyCarsScreen()));
+              }),
+              // تم حذف زر "أكواد الخصم"
+              _menuTile(Icons.receipt_long_outlined, 'الفواتير', () {
+                Navigator.of(context).push(MaterialPageRoute(builder: (context) => const InvoicesScreen()));
+              }), 
+              _menuTile(Icons.settings_outlined, 'الإعدادات', () {
+                Navigator.of(context).push(MaterialPageRoute(builder: (context) => const SettingsScreen()));
+              }),
+              _menuTile(Icons.help_outline, 'مساعدة', () {
+                Navigator.of(context).push(MaterialPageRoute(builder: (context) => const HelpScreen()));
+              }),
+              _menuTile(Icons.logout_outlined, 'تسجيل الخروج', () {
+                Navigator.of(context).push(MaterialPageRoute(builder: (context) => const LogoutScreen()));
+              }),
             ],
-          ),
-          const SizedBox(height: 24),
-
-          _infoTile(Icons.mail_outline, 'rida_younis@hotmail.com'),
-          const SizedBox(height: 10),
-          _infoTile(Icons.phone_outlined, '966500734510+', ltr: true),
-
-          const SizedBox(height: 24),
-          _menuTile(Icons.visibility_outlined, 'الرؤية', () {}),
-          _menuTile(Icons.account_balance_wallet_outlined, 'محفظة', () {
-            Navigator.of(context).push(MaterialPageRoute(builder: (context) => const WalletScreen()));
-          }),
-          _menuTile(Icons.directions_car_outlined, 'سياراتي', () {
-            Navigator.of(context).push(MaterialPageRoute(builder: (context) => const MyCarsScreen()));
-          }),
-          _menuTile(Icons.local_offer_outlined, 'أكواد الخصم', () {}),
-          _menuTile(Icons.receipt_long_outlined, 'الفواتير', () {
-            Navigator.of(context).push(MaterialPageRoute(builder:(context) => const InvoicesScreen()));
-          }), 
-          _menuTile(Icons.settings_outlined, 'الإعدادات', () {
-            Navigator.of(context).push(MaterialPageRoute(builder: (context) => const SettingsScreen()));
-          }),
-          _menuTile(Icons.help_outline, 'مساعدة', () {
-            Navigator.of(context).push(MaterialPageRoute(builder: (context) => const HelpScreen()));
-          }),
-          _menuTile(Icons.logout_outlined, 'تسجيل الخروج', () {
-            Navigator.of(context).push(MaterialPageRoute(builder: (context) => const LogoutScreen()));
-          }),
-        ],
+          );
+        },
       ),
     );
   }

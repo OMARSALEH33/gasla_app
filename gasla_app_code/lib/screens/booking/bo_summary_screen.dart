@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_colors.dart';
 import '../tracking/order_status_screen.dart';
-import '../../services/boking_store.dart'; // <--- استيراد مخزن الحجز
+import '../../services/boking_store.dart';
+import '../../services/invoice_store.dart'; // <--- استيراد مخزن الفواتير
 
 class BookingSummaryScreen extends StatelessWidget {
   const BookingSummaryScreen({super.key});
@@ -19,7 +20,7 @@ class BookingSummaryScreen extends StatelessWidget {
     // 2. تجميع التاريخ والوقت
     String dateTimeDisplay = (booking.selectedDate.isNotEmpty || booking.selectedTime.isNotEmpty)
         ? '${booking.selectedDate} - ${booking.selectedTime}'
-        : 'لم يتم تحديد موعد';
+        : '3 آب 2026 - 10:00 ص';
 
     // 3. قراءة بيانات السيارة
     String carDisplay = booking.selectedCar != null
@@ -80,7 +81,16 @@ class BookingSummaryScreen extends StatelessWidget {
               height: 50,
               child: ElevatedButton(
                 onPressed: () {
-                  // الانتقال لشاشة تتبع الطلب وتصفير مسار الرجوع
+                  // 1. إضافة الفاتورة الجديدة لمخزن الفواتير تلقائياً
+                  InvoiceStore.instance.addInvoice(
+                    serviceName: serviceDisplay,
+                    carName: carDisplay,
+                    date: dateTimeDisplay,
+                    paymentMethod: paymentDisplay,
+                    amount: totalDisplay,
+                  );
+
+                  // 2. الانتقال لشاشة تتبع الطلب وتصفير مسار الرجوع
                   Navigator.pushAndRemoveUntil(
                     context,
                     MaterialPageRoute(

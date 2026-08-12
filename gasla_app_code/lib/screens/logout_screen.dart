@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
+import './auth/welcome_screen.dart'; // تأكد من صحة مسار ملف شاشة الـ Welcome لديك
 
 // الكلاس الأساسي للشاشة ليتم استدعاؤه بـ const LogoutScreen()
 class LogoutScreen extends StatelessWidget {
@@ -42,8 +43,14 @@ class LogoutScreen extends StatelessWidget {
         // زر التأكيد
         ElevatedButton(
           onPressed: () {
-            Navigator.pop(context);
-            // كود الانتقال لشاشة تسجيل الدخول مستقبلاً
+            // الانتقال لشاشة الـ Welcome وتصفير كافة الشاشات السابقة
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const WelcomeScreen(),
+              ),
+              (route) => false,
+            );
           },
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.red,
