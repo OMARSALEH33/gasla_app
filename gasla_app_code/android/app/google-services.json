@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "324520106180",
+    "project_id": "gasla-1ac19",
+    "storage_bucket": "gasla-1ac19.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:324520106180:android:7dafd6ee146009a66f1191",
+        "android_client_info": {
+          "package_name": "com.gasla.chalehat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBFt62iKleQmjI9-EbULEtnjilRjSdwFPQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -144,10 +144,10 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
           final cars = CarStore.instance.cars;
 
           if (cars.isEmpty) {
-            return Center(
+            return const Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: const [
+                children: [
                   Icon(
                     Icons.directions_car_outlined,
                     size: 64,
