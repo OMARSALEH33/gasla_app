@@ -8,13 +8,32 @@ import 'package:firebase_core/firebase_core.dart'; //
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  String? initError;
 
   try {
     await Firebase.initializeApp();
   } catch (e) {
-    print('Error initializing Firebase: $e');
+    initError = e.toString();
   }
-  runApp(const GaslaApp());
+
+  runApp(
+    initError != null
+        ? MaterialApp(
+            home: Scaffold(
+              body: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Center(
+                  child: Text(
+                    'حدث خطأ أثناء تهيئة التطبيق:\n$initError',
+                    style: const TextStyle(color: Colors.red, fontSize: 16),
+                    textAlign: TextAlign.center,
+                  ),
+                )
+              ),
+            ),
+          )
+        : const GaslaApp(),
+  );
 }
 
 class GaslaApp extends StatelessWidget {
